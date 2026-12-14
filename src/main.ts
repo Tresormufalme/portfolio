@@ -5,7 +5,8 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import * as THREE from 'three';
 import { ParticleScene } from './three/scene';
-import { profile, stack, orbit, projects, experience } from './data/profile';
+import { profile } from './data/profile';
+import { contentMap, hrefMap } from './render';
 import { highlightJava } from './ui/highlight';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -19,87 +20,16 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 1. Contenu                                                          */
 /* ------------------------------------------------------------------ */
 function fillContent() {
-  const full = `${profile.firstName} ${profile.lastName}`;
-  document.title = `${full} — ${profile.role}`;
-  $('[data-initials]').textContent = profile.initials;
-  $('[data-role]').textContent = profile.role;
-  $('[data-tagline]').textContent = profile.tagline;
-  $('[data-location]').textContent = profile.location;
-  $('[data-fullname]').textContent = full;
+  // Le HTML est déjà pré-rendu au build ; on resynchronise au cas où.
+  for (const [key, html] of Object.entries(contentMap())) {
+    if (key === 'year') continue;
+    const el = document.querySelector<HTMLElement>(`[data-${key}]`);
+    if (el && !el.innerHTML.trim()) el.innerHTML = html;
+  }
   $('[data-year]').textContent = String(new Date().getFullYear());
-  $('[data-available-text]').textContent = profile.available ? 'Disponible' : 'En poste';
-  const clockLabel = $('[data-clock]').previousElementSibling;
-  if (clockLabel) clockLabel.textContent = `Heure · ${profile.timezoneLabel}`;
-
-  const mail = $<HTMLAnchorElement>('[data-mail]');
-  mail.href = `mailto:${profile.email}`;
-  mail.textContent = profile.email;
-  $<HTMLAnchorElement>('[data-github]').href = profile.links.github;
-  $<HTMLAnchorElement>('[data-linkedin]').href = profile.links.linkedin;
-  $<HTMLAnchorElement>('[data-cv]').href = profile.links.cv;
-
-  // à propos
-  $('[data-scrub-words]').innerHTML = profile.about[0]
-    .split(' ')
-    .map((w) => `<span class="w">${w}</span>`)
-    .join(' ');
-  $('[data-about-2]').textContent = profile.about[1];
-  $('.stats').innerHTML = profile.stats
-    .map(
-      (s) =>
-        `<div class="stat"><strong><span data-stat="${s.value}" data-dec="${s.decimals ?? 0}">0</span><sup>${s.suffix}</sup></strong><span>${s.label}</span></div>`
-    )
-    .join('');
-
-  // compétences
-  $('[data-skills]').innerHTML = stack
-    .map((g) => `<div class="skill-group"><h3>${g.group}</h3><ul>${g.items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`)
-    .join('');
-
-  // orbite
-  $('[data-orbit]').innerHTML = orbit.map((o) => `<div class="orbit__item" style="--c:${o.color}">${o.name}</div>`).join('');
-
-  // projets
-  $('[data-projects]').innerHTML = projects
-    .map(
-      (p) => `
-    <article class="project" style="--h:${p.hue}"${p.link ? ' data-cursor="Voir"' : ''}>
-      <div class="project__visual">
-        <span class="project__num mono">${p.id}</span>
-        <span class="project__year mono">${p.year}</span>
-        <div class="mock">
-          <div class="mock__bar"><i></i><i></i><i></i></div>
-          <div class="mock__body">
-            <div class="mock__side"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="mock__main">
-              <div class="kpi"></div><div class="kpi"></div><div class="kpi"></div>
-              <div class="chart">${Array.from({ length: 9 }, () => `<i style="height:${25 + Math.random() * 70}%"></i>`).join('')}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="project__body">
-        <span class="project__kind mono">${p.kind}</span>
-        <h3 class="project__title">${p.title}</h3>
-        <p class="project__desc">${p.description}</p>
-        <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-        ${p.link || p.repo ? `<div class="project__links">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Démo ↗</a>` : ''}${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Code source ↗</a>` : ''}</div>` : ''}
-      </div>
-      <div class="project__glare"></div>
-    </article>`
-    )
-    .join('');
-
-  // parcours
-  $('[data-timeline]').innerHTML = experience
-    .map(
-      (e) => `
-    <div class="tl-item">
-      <span class="tl-item__period mono">${e.period}</span>
-      <div><h3>${e.title}</h3><h4>${e.company}</h4><p>${e.text}</p></div>
-    </div>`
-    )
-    .join('');
+  for (const [key, href] of Object.entries(hrefMap())) {
+    document.querySelector<HTMLAnchorElement>(`[data-${key}]`)?.setAttribute('href', href);
+  }
 
   // marquee : contenu dupliqué pour une boucle continue
   const track = $('.marquee__track');
@@ -247,6 +177,7 @@ function initReveals() {
     const target = parseFloat(el.dataset.stat!);
     const dec = parseInt(el.dataset.dec ?? '0', 10);
     const o = { v: 0 };
+    el.textContent = '0';
     gsap.to(o, {
       v: target, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
       onUpdate: () => (el.textContent = o.v.toFixed(dec)),

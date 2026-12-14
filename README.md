@@ -43,3 +43,16 @@ npm run build   # sortie dans dist/
 3. Vercel détecte Vite automatiquement (`vercel.json` est fourni) → **Deploy**.
 
 Chaque `git push` sur `main` redéploie le site automatiquement.
+
+## Référencement (Google & IA)
+
+Généré automatiquement au build par le plugin `portfolio-seo` (`vite.config.ts`) :
+
+- **Contenu pré-rendu** dans le HTML (lisible sans JavaScript par Google, Bing et les robots des IA).
+- **Données structurées JSON-LD** `Person` + `ProfilePage` + `WebSite` (nom, variantes du nom, métier, compétences, liens GitHub / LinkedIn / X).
+- Balises `title`, `description`, `canonical`, Open Graph et Twitter Card avec l'image `public/og-image.png`.
+- `robots.txt` (robots des moteurs et des IA autorisés), `sitemap.xml` et **`llms.txt`** (résumé pour les IA).
+
+L'URL du site se règle dans `src/data/profile.ts` → `siteUrl`.
+Pour vérifier le site dans Google Search Console / Bing Webmaster Tools, ajouter sur Vercel les variables
+d'environnement `GOOGLE_SITE_VERIFICATION` et/ou `BING_SITE_VERIFICATION` (le code fourni par l'outil), puis redéployer.

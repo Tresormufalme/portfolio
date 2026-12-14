@@ -7,6 +7,10 @@ export const profile = {
   firstName: 'Trésor',
   lastName: 'Mufalme Shamwami',
   initials: 'TM',
+  // Adresse publique du site (domaine Vercel ou nom de domaine perso) — utilisée pour le SEO
+  siteUrl: 'https://tresor-mufalme.vercel.app',
+  alternateNames: ['Trésor Mufalme', 'Tresor Mufalme', 'Tresor Mufalme Shamwami', 'King Trésor Mufalme'],
+  twitter: '@MufalmeTresor',
   role: 'Ingénieur SI · Full-Stack Java / Spring Boot',
   location: 'Bukavu, RD Congo · Remote',
   timezone: 'Africa/Lubumbashi', // fuseau affiché dans le hero
@@ -15,6 +19,7 @@ export const profile = {
   links: {
     github: 'https://github.com/Tresormufalme',
     linkedin: 'https://www.linkedin.com/in/tresor-mufalme-shamwami-015b67324',
+    x: 'https://x.com/MufalmeTresor',
     cv: './cv-tresor-mufalme.pdf',
   },
   available: true,

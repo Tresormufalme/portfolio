@@ -69,9 +69,9 @@
       <!-- HERO -->
       <section class="hero" data-section="hero">
         <div class="hero__eyebrow mono reveal-up">
-          <span class="dot"></span><span data-role></span><span class="sep">/</span><span>Portfolio © 2026</span>
+          <span class="dot"></span><span data-hero-name></span><span class="sep">/</span><span data-role></span>
         </div>
-        <h1 class="hero__title">
+        <h1 class="hero__title"><span class="sr-only">Trésor Mufalme Shamwami, développeur Full-Stack Java — </span>
           <span class="line"><span class="word">Je construis</span></span>
           <span class="line"><span class="word outline">des systèmes</span></span>
           <span class="line"><span class="word">qui <em>tiennent.</em></span></span>
@@ -86,7 +86,7 @@
         <div class="hero__meta mono">
           <div class="reveal-up"><small>Stack</small><span>Java · Spring Boot · PostgreSQL · Angular</span></div>
           <div class="reveal-up"><small>Localisation</small><span data-location></span></div>
-          <div class="reveal-up"><small>Heure locale</small><span data-clock>--:--:--</span></div>
+          <div class="reveal-up"><small data-clock-label></small><span data-clock>--:--:--</span></div>
         </div>
         <div class="hero__scroll mono"><span>Scroll</span><i></i></div>
       </section>
@@ -108,9 +108,7 @@
           <div class="about__text">
             <p class="about__lead" data-scrub-words></p>
             <p class="about__sub reveal-up" data-about-2></p>
-            <div class="stats">
-              <!-- rempli en JS -->
-            </div>
+            <div class="stats" data-stats></div>
           </div>
           <div class="code-card tilt" data-tilt>
             <div class="code-card__bar">
