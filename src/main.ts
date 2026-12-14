@@ -63,7 +63,7 @@ function fillContent() {
   $('[data-projects]').innerHTML = projects
     .map(
       (p) => `
-    <article class="project" style="--h:${p.hue}" data-cursor="Voir">
+    <article class="project" style="--h:${p.hue}"${p.link ? ' data-cursor="Voir"' : ''}>
       <div class="project__visual">
         <span class="project__num mono">${p.id}</span>
         <span class="project__year mono">${p.year}</span>
@@ -83,7 +83,7 @@ function fillContent() {
         <h3 class="project__title">${p.title}</h3>
         <p class="project__desc">${p.description}</p>
         <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-        <div class="project__links"><a href="${p.link}" target="_blank" rel="noopener">Démo ↗</a><a href="${p.repo}" target="_blank" rel="noopener">Code source ↗</a></div>
+        ${p.link || p.repo ? `<div class="project__links">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Démo ↗</a>` : ''}${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Code source ↗</a>` : ''}</div>` : ''}
       </div>
       <div class="project__glare"></div>
     </article>`
@@ -316,26 +316,26 @@ function initReveals() {
 /* 6. Code tapé                                                        */
 /* ------------------------------------------------------------------ */
 const JAVA = `@RestController
-@RequestMapping("/api/v1/projects")
+@RequestMapping("/api/v1/budget-lines")
 @RequiredArgsConstructor
-public class PortfolioController {
+public class BudgetLineController {
 
-  private final ProjectService service;
+  private final BudgetService service;
 
-  @GetMapping
-  public List<ProjectDto> findAll() {
-    return service.findAllPublished();
+  @GetMapping("/program/{id}")
+  public List<BudgetLineDto> byProgram(
+      @PathVariable Long id) {
+    return service.findByProgram(id);
   }
 
-  @PostMapping
-  @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<ProjectDto> create(
-      @Valid @RequestBody ProjectRequest req) {
-    return ResponseEntity.status(CREATED)
-        .body(service.create(req));
+  @PutMapping("/{id}")
+  @PreAuthorize("hasRole('FINANCE_ADMIN')")
+  public BudgetLineDto update(@PathVariable Long id,
+      @Valid @RequestBody BudgetLineRequest req) {
+    return service.update(id, req);
   }
 }
-// ✓ 201 Created · 14 ms · PostgreSQL`;
+// ✓ 200 OK · optimistic lock · audit trail`;
 
 let typed = false;
 function typeCode() {
