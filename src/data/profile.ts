@@ -18,7 +18,7 @@ export const profile = {
   email: 'kingtresormufalme@gmail.com',
   links: {
     github: 'https://github.com/Tresormufalme',
-    linkedin: 'https://www.linkedin.com/in/tresor-mufalme-shamwami-015b67324',
+    linkedin: 'https://www.linkedin.com/in/tr%C3%A9sor-mufalme-shamwami-015b67324',
     x: 'https://x.com/MufalmeTresor',
     cv: './cv-tresor-mufalme.pdf',
   },
