@@ -8,7 +8,7 @@ export const profile = {
   lastName: 'Mufalme Shamwami',
   initials: 'TM',
   // Adresse publique du site (domaine Vercel ou nom de domaine perso) — utilisée pour le SEO
-  siteUrl: 'https://tresor-mufalme.vercel.app',
+  siteUrl: 'https://tresormufalme.vercel.app',
   alternateNames: ['Trésor Mufalme', 'Tresor Mufalme', 'Tresor Mufalme Shamwami', 'King Trésor Mufalme'],
   twitter: '@MufalmeTresor',
   role: 'Ingénieur SI · Full-Stack Java / Spring Boot',
