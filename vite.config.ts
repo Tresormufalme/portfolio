@@ -25,7 +25,7 @@ const jsonLd = {
       jobTitle: 'Développeur Full-Stack Java / Spring Boot',
       description,
       url: `${url}/`,
-      image: ogImage,
+      image: { '@type': 'ImageObject', url: `${url}/img/tresor-mufalme-portrait.jpg`, width: 720, height: 900, caption: fullName },
       email: `mailto:${profile.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Bukavu', addressRegion: 'Sud-Kivu', addressCountry: 'CD' },
       nationality: { '@type': 'Country', name: 'République démocratique du Congo' },

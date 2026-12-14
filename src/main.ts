@@ -184,6 +184,19 @@ function initReveals() {
     });
   });
 
+  // photos : rideau, zoom et éventail au scroll
+  gsap.from('.photo--front', {
+    clipPath: 'inset(100% 0% 0% 0% round 22px)', duration: 1.8, ease: 'expo.inOut',
+    scrollTrigger: { trigger: '.photo-stack', start: 'top 80%' },
+  });
+  gsap.from('.photo--front img', { scale: 1.4, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: '.photo-stack', start: 'top 80%' } });
+  gsap.fromTo('.photo--back', { rotate: -4, x: -40, y: 40, opacity: 0 }, {
+    rotate: 7, x: 10, y: 0, opacity: 1, ease: 'none',
+    scrollTrigger: { trigger: '.photo-stack', start: 'top 90%', end: 'top 35%', scrub: 1 },
+  });
+  gsap.from('.photo-badge', { scale: 0, rotate: -180, duration: 1.6, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.photo-stack', start: 'top 70%' } });
+  gsap.to('.photo--front img', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+
   // code card : entrée 3D + frappe
   gsap.from('.code-card', {
     rotateY: -35, rotateX: 15, z: -200, opacity: 0, duration: 1.6, ease: 'expo.out', transformPerspective: 1200,
