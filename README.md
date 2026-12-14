@@ -1,0 +1,45 @@
+# Portfolio — Développeur Full-Stack Java
+
+Site portfolio en 3D avec motion design : **Three.js** (particules + shaders GLSL), **GSAP** (ScrollTrigger, SplitText), **Lenis** (scroll fluide), **Vite** + **TypeScript**.
+
+## Ce qu'il y a dedans
+
+- **18 000 particules** (shader GLSL maison) qui explosent et **se reconstruisent** en une nouvelle forme à chaque section :
+  planète → nœud torique → base de données → grille de microservices → double hélice → galaxie.
+  Les couleurs suivent la stack : Java (orange), Spring (vert), PostgreSQL (bleu), Angular (rouge).
+- Bloom (post-processing), répulsion des particules à la souris, parallaxe caméra.
+- Preloader « boot » avec compteur, ouverture en rideau.
+- Titres animés lettre par lettre en 3D, paragraphe révélé mot à mot au scroll.
+- Carte de code Java **tapée en direct** avec coloration syntaxique et tilt 3D.
+- **Sphère 3D de technologies** qui tourne (pilotée par la souris).
+- Schéma d'architecture animé Angular → Spring Boot → PostgreSQL (paquets qui circulent).
+- Galerie de projets **horizontale épinglée** avec cartes en perspective, reflet et tilt.
+- Timeline qui se dessine au scroll, marquee qui accélère avec la vitesse de scroll.
+- Curseur personnalisé, boutons magnétiques, grain, barre de progression.
+- Responsive (mobile allégé) et `prefers-reduced-motion` respecté.
+
+## Personnaliser
+
+Tout le contenu est dans **`src/data/profile.ts`** : nom, rôle, e-mail, liens, textes, stack, projets, parcours.
+Les projets et expériences fournis sont des **exemples à remplacer**.
+
+## Lancer en local
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build   # sortie dans dist/
+```
+
+## Déployer sur Vercel
+
+1. Pousser ce dépôt sur GitHub.
+2. Sur vercel.com → **Add New… → Project** → importer le dépôt.
+3. Vercel détecte Vite automatiquement (`vercel.json` est fourni) → **Deploy**.
+
+Chaque `git push` sur `main` redéploie le site automatiquement.

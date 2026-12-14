@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080b" />
+    <meta name="description" content="Portfolio — Développeur Full-Stack Java · Spring Boot · PostgreSQL · Angular." />
+    <meta property="og:title" content="Portfolio — Développeur Full-Stack Java" />
+    <meta property="og:description" content="Java · Spring Boot · PostgreSQL · Angular. Des applications robustes, du schéma SQL jusqu’au pixel." />
+    <title>Portfolio — Développeur Full-Stack Java</title>
+  </head>
+  <body class="is-loading">
+    <!-- Preloader -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <div class="loader__top">
+          <span class="mono">Initialisation du système</span>
+          <span class="mono loader__boot">boot --profile=prod</span>
+        </div>
+        <div class="loader__count"><span data-count>0</span><sup>%</sup></div>
+        <div class="loader__bar"><span></span></div>
+        <div class="loader__logs mono">
+          <p>› Compiling Spring context…</p>
+          <p>› Connecting to PostgreSQL…</p>
+          <p>› Bootstrapping Angular…</p>
+        </div>
+      </div>
+      <div class="loader__panel loader__panel--top"></div>
+      <div class="loader__panel loader__panel--bottom"></div>
+    </div>
+
+    <!-- Curseur -->
+    <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+    <canvas class="webgl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <header class="nav">
+      <a href="#top" class="nav__logo" data-magnetic data-cursor="Accueil"><span data-initials></span><i></i></a>
+      <nav class="nav__links">
+        <a href="#about" data-link>À propos</a>
+        <a href="#stack" data-link>Stack</a>
+        <a href="#projects" data-link>Projets</a>
+        <a href="#experience" data-link>Parcours</a>
+      </nav>
+      <a href="#contact" class="nav__cta" data-magnetic><span class="pulse"></span><span data-available-text>Disponible</span></a>
+      <button class="nav__burger" aria-label="Menu"><span></span><span></span></button>
+    </header>
+
+    <div class="menu" aria-hidden="true">
+      <a href="#about" data-link>À propos</a>
+      <a href="#stack" data-link>Stack</a>
+      <a href="#projects" data-link>Projets</a>
+      <a href="#experience" data-link>Parcours</a>
+      <a href="#contact" data-link>Contact</a>
+    </div>
+
+    <div class="shape-hud mono" aria-hidden="true">
+      <span class="shape-hud__idx">01</span>
+      <span class="shape-hud__line"></span>
+      <span class="shape-hud__name">Système</span>
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" data-section="hero">
+        <div class="hero__eyebrow mono reveal-up">
+          <span class="dot"></span><span data-role></span><span class="sep">/</span><span>Portfolio © 2026</span>
+        </div>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Je construis</span></span>
+          <span class="line"><span class="word outline">des systèmes</span></span>
+          <span class="line"><span class="word">qui <em>tiennent.</em></span></span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__tagline reveal-up" data-tagline></p>
+          <div class="hero__actions reveal-up">
+            <a href="#projects" class="btn btn--primary" data-magnetic data-link><span>Voir mes projets</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#contact" class="btn btn--ghost" data-magnetic data-link><span>Me contacter</span></a>
+          </div>
+        </div>
+        <div class="hero__meta mono">
+          <div class="reveal-up"><small>Stack</small><span>Java · Spring Boot · PostgreSQL · Angular</span></div>
+          <div class="reveal-up"><small>Localisation</small><span data-location></span></div>
+          <div class="reveal-up"><small>Heure locale</small><span data-clock>--:--:--</span></div>
+        </div>
+        <div class="hero__scroll mono"><span>Scroll</span><i></i></div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span class="outline">PostgreSQL</span><b>✦</b><span>Angular</span><b>✦</b><span class="outline">TypeScript</span><b>✦</b><span>REST API</span><b>✦</b><span class="outline">Docker</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="section about" id="about" data-section="about">
+        <div class="section__head">
+          <span class="section__idx mono">01</span>
+          <h2 class="section__title" data-split>À propos</h2>
+        </div>
+        <div class="about__grid">
+          <div class="about__text">
+            <p class="about__lead" data-scrub-words></p>
+            <p class="about__sub reveal-up" data-about-2></p>
+            <div class="stats">
+              <!-- rempli en JS -->
+            </div>
+          </div>
+          <div class="code-card tilt" data-tilt>
+            <div class="code-card__bar">
+              <i></i><i></i><i></i>
+              <span class="mono">PortfolioController.java</span>
+            </div>
+            <pre class="code-card__body mono"><code data-typed></code><span class="caret"></span></pre>
+            <div class="code-card__glare"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section class="section stack" id="stack" data-section="stack">
+        <div class="section__head">
+          <span class="section__idx mono">02</span>
+          <h2 class="section__title" data-split>Stack technique</h2>
+        </div>
+
+        <div class="orbit-wrap">
+          <div class="orbit" data-orbit></div>
+          <div class="orbit__center">
+            <span class="mono">core</span>
+            <strong>Java</strong>
+          </div>
+        </div>
+
+        <div class="arch">
+          <p class="arch__label mono">Architecture type — requête de bout en bout</p>
+          <div class="arch__flow">
+            <div class="arch__node" style="--c:#dd0031"><small class="mono">Client</small><strong>Angular</strong><span class="mono">Signals · RxJS</span></div>
+            <div class="arch__link"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><line x1="0" y1="10" x2="200" y2="10"/></svg><span class="mono">HTTPS · JWT</span><i class="packet"></i></div>
+            <div class="arch__node" style="--c:#6db33f"><small class="mono">API</small><strong>Spring Boot</strong><span class="mono">REST · Security</span></div>
+            <div class="arch__link"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><line x1="0" y1="10" x2="200" y2="10"/></svg><span class="mono">JPA · Hibernate</span><i class="packet"></i></div>
+            <div class="arch__node" style="--c:#4f8ad1"><small class="mono">Data</small><strong>PostgreSQL</strong><span class="mono">Flyway · Index</span></div>
+          </div>
+        </div>
+
+        <div class="skills" data-skills></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="projects" id="projects" data-section="projects">
+        <div class="projects__pin">
+          <div class="section__head projects__head">
+            <span class="section__idx mono">03</span>
+            <h2 class="section__title" data-split>Projets sélectionnés</h2>
+          </div>
+          <div class="projects__track" data-projects></div>
+          <div class="projects__progress"><span></span></div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section experience" id="experience" data-section="experience">
+        <div class="section__head">
+          <span class="section__idx mono">04</span>
+          <h2 class="section__title" data-split>Parcours</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline__line"><span></span></div>
+          <div class="timeline__items" data-timeline></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact" data-section="contact">
+        <p class="contact__eyebrow mono reveal-up">05 — Contact</p>
+        <h2 class="contact__title">
+          <span class="line"><span class="word">Un projet ?</span></span>
+          <span class="line"><span class="word outline">Construisons‑le.</span></span>
+        </h2>
+        <a class="contact__mail" data-mail data-magnetic data-cursor="Écrire"></a>
+        <div class="contact__links">
+          <a data-github target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
+          <a data-linkedin target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
+          <a data-cv target="_blank" rel="noopener" data-magnetic>CV ↗</a>
+        </div>
+        <footer class="footer mono">
+          <span>© <span data-year></span> <span data-fullname></span></span>
+          <span>Conçu &amp; développé avec Three.js + GSAP</span>
+          <a href="#top" data-link>Retour en haut ↑</a>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
