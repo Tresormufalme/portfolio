@@ -10,7 +10,8 @@ import { LANGS, locale, pagePath, tr, translateTemplate, langScript, type Lang }
 
 const url = profile.siteUrl.replace(/\/$/, '');
 const pageUrl = (lang: Lang) => `${url}${pagePath(lang)}`;
-const today = new Date().toISOString().slice(0, 10);
+const buildTime = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+const today = buildTime.slice(0, 10);
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // Image de partage : une capture par langue si elle existe (public/og-image-en.png), sinon celle en français.
 const ogImage = (lang: Lang) => (lang !== 'fr' && existsSync(`public/og-image-${lang}.png`) ? `${url}/og-image-${lang}.png` : `${url}/og-image.png`);
@@ -72,7 +73,7 @@ function jsonLd(lang: Lang) {
         url: pageUrl(lang),
         name: s.title,
         inLanguage: lang,
-        dateModified: today,
+        dateModified: buildTime,
         mainEntity: { '@id': `${url}/#person` },
         hasPart: projects.map((p) => ({
           '@type': 'CreativeWork',
