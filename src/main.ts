@@ -461,6 +461,11 @@ function applyState(name: string, instant = false) {
 }
 
 function initSceneStates() {
+  // le repère vertical s'efface au pied de page pour ne pas chevaucher « Haut de page »
+  ScrollTrigger.create({
+    trigger: '.footer', start: 'top bottom',
+    onToggle: (self) => gsap.to('.shape-hud', { autoAlpha: self.isActive ? 0 : 1, duration: 0.5 }),
+  });
   $$('[data-section]').forEach((sec) => {
     const name = sec.dataset.section!;
     ScrollTrigger.create({
