@@ -45,7 +45,7 @@ let lenis: Lenis;
 let scene: ParticleScene | null = null;
 
 function initScroll() {
-  lenis = new Lenis({ duration: 1.25, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  lenis = new Lenis({ duration: 1.25, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: !reduced });
   lenis.on('scroll', (e: Lenis) => {
     ScrollTrigger.update();
     if (scene) scene.scrollVelocity = e.velocity * 10;
@@ -65,6 +65,23 @@ function initScroll() {
   );
 
   gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  initSmartNav();
+}
+
+/* Barre de navigation vitrée : apparaît après le haut de page, se range en descendant, revient en remontant. */
+function initSmartNav() {
+  const nav = $('.nav');
+  let lastY = 0;
+  const update = (y: number) => {
+    nav.classList.toggle('is-scrolled', y > 40);
+    const down = y > lastY + 4;
+    const up = y < lastY - 4;
+    if (down && y > 320 && !document.body.classList.contains('menu-open')) nav.classList.add('is-hidden');
+    else if (up || y < 320) nav.classList.remove('is-hidden');
+    if (down || up) lastY = y;
+  };
+  lenis.on('scroll', (e: Lenis) => update(e.scroll));
+  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -138,11 +155,12 @@ function initTilt() {
 /* ------------------------------------------------------------------ */
 let marqueeTween: gsap.core.Tween;
 function initMarquee() {
-  marqueeTween = gsap.to('.marquee__track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+  marqueeTween = gsap.to('.marquee__track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1, paused: reduced });
+  if (reduced) return;
   gsap.fromTo('.marquee', { rotate: -2 }, { rotate: 2, ease: 'none', scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 function marqueeVelocity(v: number, dir: number) {
-  if (!marqueeTween) return;
+  if (!marqueeTween || reduced) return;
   const speed = (1 + Math.min(Math.abs(v) * 0.25, 6)) * (dir < 0 ? -1 : 1);
   gsap.to(marqueeTween, { timeScale: speed, duration: 0.2, overwrite: true, onComplete: () => {
     gsap.to(marqueeTween, { timeScale: dir < 0 ? -1 : 1, duration: 1.2 });
@@ -153,6 +171,15 @@ function marqueeVelocity(v: number, dir: number) {
 /* 5. Révélations au scroll                                            */
 /* ------------------------------------------------------------------ */
 function initReveals() {
+  if (reduced) {
+    // mouvement réduit : tout est affiché d'emblée, sans animation au défilement
+    gsap.set('.reveal-up', { opacity: 1, y: 0, filter: 'none' });
+    gsap.set('.about__lead .w', { opacity: 1 });
+    gsap.set('.timeline__line span', { scaleY: 1 });
+    $$('.tl-item').forEach((el) => el.classList.add('is-on'));
+    ScrollTrigger.create({ trigger: '.code-card', start: 'top 95%', onEnter: () => typeCode() });
+    return;
+  }
   // titres de section : lettres en 3D
   $$('[data-split]').forEach((el) => {
     const split = SplitText.create(el, { type: 'chars,lines', mask: 'lines', charsClass: 'char' });
@@ -165,7 +192,7 @@ function initReveals() {
   // reveal-up génériques (hors hero, gérés par l'intro)
   $$('.reveal-up').forEach((el) => {
     if (el.closest('.hero')) return;
-    gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+    gsap.to(el, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
 
   // paragraphe "à propos" mot à mot
@@ -323,7 +350,7 @@ function initOrbit() {
     const r = Math.sqrt(1 - y * y);
     return new THREE.Vector3(Math.cos(golden * i) * r, y, Math.sin(golden * i) * r);
   });
-  const state = { ry: 0, rx: 0.3, tx: 0.3, ty: 0, speed: 0.25 };
+  const state = { ry: 0, rx: 0.3, tx: 0.3, ty: 0, speed: reduced ? 0 : 0.25 };
   const wrap = $('.orbit-wrap');
   wrap.addEventListener('pointermove', (e) => {
     const r = wrap.getBoundingClientRect();
@@ -341,7 +368,7 @@ function initOrbit() {
     if (!visible) return;
     const R = Math.min(wrap.clientWidth * 0.4, 340);
     const Rv = wrap.clientHeight * 0.4;
-    state.ry += (dt / 1000) * (state.speed + state.ty * 0.8);
+    state.ry += (dt / 1000) * (state.speed + (reduced ? 0 : state.ty * 0.8));
     state.rx += (state.tx - state.rx) * 0.05;
     e.set(state.rx, state.ry, 0);
     items.forEach((el, i) => {
@@ -394,14 +421,17 @@ function initProjects() {
 /* ------------------------------------------------------------------ */
 /* 9. Particules : une forme par section                               */
 /* ------------------------------------------------------------------ */
-type State = { shape: number; x: number; y: number; scale: number; a: string; b: string; opacity: number; hud: string; accent: string };
+// Palette « coucher de soleil » : orange -> corail -> rose -> magenta -> violet -> retour à l'orange.
+// Chaque section emprunte la teinte claire de sa voisine, pour que les couleurs se fondent l'une dans l'autre.
+// Toutes les couleurs d'accent gardent un contraste d'au moins 6:1 sur le fond.
+type State = { shape: number; x: number; y: number; scale: number; a: string; b: string; opacity: number; hud: string; accent: string; accent2: string };
 const STATES: Record<string, State> = {
-  hero:       { shape: 1, x: 2.7,  y: 0.1, scale: 1,    a: '#ff5a1f', b: '#ffd29a', opacity: 1,    hud: t('hud.hero', lang), accent: '#ff6a2b' },
-  about:      { shape: 2, x: -3.4, y: 0.3, scale: 0.9,  a: '#4fae3a', b: '#d8ff9e', opacity: 0.5,  hud: t('hud.about', lang), accent: '#7fd35b' },
-  stack:      { shape: 3, x: 3.6,  y: 0.2, scale: 0.85, a: '#2f6fd6', b: '#9ed0ff', opacity: 0.6,  hud: t('hud.stack', lang), accent: '#5aa2ff' },
-  projects:   { shape: 4, x: 0,    y: 0.4, scale: 1.2,  a: '#d1002d', b: '#ff9bb0', opacity: 0.35, hud: t('hud.projects', lang), accent: '#ff3d63' },
-  experience: { shape: 5, x: 3.6,  y: 0,   scale: 0.95, a: '#7c4dff', b: '#e3d6ff', opacity: 0.75, hud: t('hud.experience', lang), accent: '#a98bff' },
-  contact:    { shape: 6, x: 2.6,  y: 0.2, scale: 1.05, a: '#ff5a1f', b: '#ffe2b8', opacity: 0.85, hud: t('hud.contact', lang), accent: '#ff6a2b' },
+  hero:       { shape: 1, x: 2.7,  y: 0.1, scale: 1,    a: '#ff5a1f', b: '#ffc08a', opacity: 1,    hud: t('hud.hero', lang), accent: '#ff7a3d', accent2: '#ffb57a' },
+  about:      { shape: 2, x: -3.4, y: 0.3, scale: 0.9,  a: '#ff4b3e', b: '#ffb08a', opacity: 0.45, hud: t('hud.about', lang), accent: '#ff6f61', accent2: '#ffb57a' },
+  stack:      { shape: 3, x: 3.6,  y: 0.2, scale: 0.85, a: '#f0436f', b: '#ffab8f', opacity: 0.55, hud: t('hud.stack', lang), accent: '#ff5f8f', accent2: '#ffab8f' },
+  projects:   { shape: 4, x: 0,    y: 0.4, scale: 1.2,  a: '#d63fa0', b: '#ffa3c0', opacity: 0.32, hud: t('hud.projects', lang), accent: '#f062c0', accent2: '#ffa3c0' },
+  experience: { shape: 5, x: 3.6,  y: 0,   scale: 0.95, a: '#7b5cff', b: '#f7a8e0', opacity: 0.7,  hud: t('hud.experience', lang), accent: '#a58bff', accent2: '#f7a8e0' },
+  contact:    { shape: 6, x: 2.6,  y: 0.2, scale: 1.05, a: '#ff5a1f', b: '#d4c6ff', opacity: 0.85, hud: t('hud.contact', lang), accent: '#ff7a3d', accent2: '#d4c6ff' },
 };
 const ORDER = Object.keys(STATES);
 
@@ -414,7 +444,7 @@ function applyState(name: string, instant = false) {
   $('.shape-hud__idx').textContent = String(ORDER.indexOf(name) + 1).padStart(2, '0');
   $('.shape-hud__name').textContent = s.hud;
   $$('.nav__links a').forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${name}`));
-  gsap.to(document.documentElement, { '--accent': s.accent, duration: 1.2 * d });
+  gsap.to(document.documentElement, { '--accent': s.accent, '--accent-2': s.accent2, duration: 1.4 * d, ease: 'sine.inOut' });
 
   if (!scene) return;
   const u = scene.uniforms;
@@ -422,7 +452,8 @@ function applyState(name: string, instant = false) {
   gsap.to(scene.group.position, { x: mobile ? 0 : s.x, y: mobile ? s.y + 0.6 : s.y, duration: 2.4 * d, ease: 'power3.inOut', overwrite: true });
   const sc = mobile ? s.scale * 0.72 : s.scale;
   gsap.to(scene.group.scale, { x: sc, y: sc, z: sc, duration: 2.4 * d, ease: 'power3.inOut', overwrite: true });
-  gsap.to(u.uOpacity, { value: mobile ? s.opacity * 0.6 : s.opacity, duration: 1.6 * d, overwrite: true });
+  // sur mobile les particules passent derrière le texte : on les atténue davantage pour la lisibilité
+  gsap.to(u.uOpacity, { value: mobile ? s.opacity * 0.42 : s.opacity, duration: 1.6 * d, overwrite: true });
   const ca = new THREE.Color(s.a);
   const cb = new THREE.Color(s.b);
   gsap.to(u.uColorA.value, { r: ca.r, g: ca.g, b: ca.b, duration: 2 * d, overwrite: true });
@@ -487,7 +518,7 @@ function intro() {
     tl.fromTo(scene.uniforms.uProgress, { value: 0 }, { value: 1, duration: 3.2, ease: 'power3.inOut' }, '<-0.4');
   }
   tl.from('.hero__title .word', { yPercent: 115, rotate: 5, duration: 1.5, stagger: 0.12, ease: 'expo.out' }, '<0.5')
-    .to('.hero .reveal-up', { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out' }, '<0.4')
+    .to('.hero .reveal-up', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, stagger: 0.08, ease: 'expo.out' }, '<0.4')
     .from('.nav > *', { y: -30, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out' }, '<')
     .from('.hero__scroll, .shape-hud', { opacity: 0, duration: 1 }, '<0.3')
     .add(() => {

@@ -170,7 +170,7 @@ export class ParticleScene {
         uMouse: { value: this.mouseWorld },
         uMouseStrength: { value: 1 },
         uColorA: { value: new THREE.Color('#ff6a2b') },
-        uColorB: { value: new THREE.Color('#ffd29a') },
+        uColorB: { value: new THREE.Color('#ffc08a') },
         uOpacity: { value: 1 },
       },
     });
