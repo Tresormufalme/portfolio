@@ -8,6 +8,7 @@ import { ParticleScene } from './three/scene';
 import { profile } from './data/profile';
 import { contentMap, hrefMap } from './render';
 import { highlightJava } from './ui/highlight';
+import { currentLang, locale, t } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -15,13 +16,14 @@ const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docume
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll(s)] as T[];
 const isDesktop = () => window.matchMedia('(min-width: 861px)').matches;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lang = currentLang();
 
 /* ------------------------------------------------------------------ */
 /* 1. Contenu                                                          */
 /* ------------------------------------------------------------------ */
 function fillContent() {
   // Le HTML est déjà pré-rendu au build ; on resynchronise au cas où.
-  for (const [key, html] of Object.entries(contentMap())) {
+  for (const [key, html] of Object.entries(contentMap(lang))) {
     if (key === 'year') continue;
     const el = document.querySelector<HTMLElement>(`[data-${key}]`);
     if (el && !el.innerHTML.trim()) el.innerHTML = html;
@@ -394,12 +396,12 @@ function initProjects() {
 /* ------------------------------------------------------------------ */
 type State = { shape: number; x: number; y: number; scale: number; a: string; b: string; opacity: number; hud: string; accent: string };
 const STATES: Record<string, State> = {
-  hero:       { shape: 1, x: 2.7,  y: 0.1, scale: 1,    a: '#ff5a1f', b: '#ffd29a', opacity: 1,    hud: 'Système',          accent: '#ff6a2b' },
-  about:      { shape: 2, x: -3.4, y: 0.3, scale: 0.9,  a: '#4fae3a', b: '#d8ff9e', opacity: 0.5,  hud: 'Architecture',     accent: '#7fd35b' },
-  stack:      { shape: 3, x: 3.6,  y: 0.2, scale: 0.85, a: '#2f6fd6', b: '#9ed0ff', opacity: 0.6,  hud: 'Base de données',  accent: '#5aa2ff' },
-  projects:   { shape: 4, x: 0,    y: 0.4, scale: 1.2,  a: '#d1002d', b: '#ff9bb0', opacity: 0.35, hud: 'Microservices',    accent: '#ff3d63' },
-  experience: { shape: 5, x: 3.6,  y: 0,   scale: 0.95, a: '#7c4dff', b: '#e3d6ff', opacity: 0.75, hud: 'Évolution',        accent: '#a98bff' },
-  contact:    { shape: 6, x: 2.6,  y: 0.2, scale: 1.05, a: '#ff5a1f', b: '#ffe2b8', opacity: 0.85, hud: 'Univers',          accent: '#ff6a2b' },
+  hero:       { shape: 1, x: 2.7,  y: 0.1, scale: 1,    a: '#ff5a1f', b: '#ffd29a', opacity: 1,    hud: t('hud.hero', lang), accent: '#ff6a2b' },
+  about:      { shape: 2, x: -3.4, y: 0.3, scale: 0.9,  a: '#4fae3a', b: '#d8ff9e', opacity: 0.5,  hud: t('hud.about', lang), accent: '#7fd35b' },
+  stack:      { shape: 3, x: 3.6,  y: 0.2, scale: 0.85, a: '#2f6fd6', b: '#9ed0ff', opacity: 0.6,  hud: t('hud.stack', lang), accent: '#5aa2ff' },
+  projects:   { shape: 4, x: 0,    y: 0.4, scale: 1.2,  a: '#d1002d', b: '#ff9bb0', opacity: 0.35, hud: t('hud.projects', lang), accent: '#ff3d63' },
+  experience: { shape: 5, x: 3.6,  y: 0,   scale: 0.95, a: '#7c4dff', b: '#e3d6ff', opacity: 0.75, hud: t('hud.experience', lang), accent: '#a98bff' },
+  contact:    { shape: 6, x: 2.6,  y: 0.2, scale: 1.05, a: '#ff5a1f', b: '#ffe2b8', opacity: 0.85, hud: t('hud.contact', lang), accent: '#ff6a2b' },
 };
 const ORDER = Object.keys(STATES);
 
@@ -442,10 +444,18 @@ function initSceneStates() {
 /* ------------------------------------------------------------------ */
 function initMisc() {
   const clock = $('[data-clock]');
-  const fmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: profile.timezone });
+  const fmt = new Intl.DateTimeFormat(locale[lang].intl, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: profile.timezone });
   const tick = () => (clock.textContent = fmt.format(new Date()));
   tick();
   setInterval(tick, 1000);
+
+  // sélecteur FR / EN : le choix est mémorisé pour les prochaines visites
+  $$<HTMLAnchorElement>('.lang a[data-lang]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      try { localStorage.setItem('lang', a.dataset.lang!); } catch { /* stockage indisponible */ }
+      if (location.hash) { e.preventDefault(); location.href = a.pathname + location.hash; }
+    })
+  );
 
   $('.nav__burger').addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');

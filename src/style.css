@@ -117,6 +117,14 @@ body.menu-open .nav__burger span:last-child { transform: translateY(-3.5px) rota
 .menu a { font-family: var(--display); font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 body.menu-open .menu { clip-path: inset(0 0 0 0); }
 
+.nav__right { display: flex; align-items: center; gap: 1.1rem; }
+/* sélecteur de langue FR / EN */
+.lang { display: inline-flex; align-items: center; gap: 0.15rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; }
+.lang a { padding: 0.35rem 0.45rem; border-radius: 100px; opacity: 0.5; transition: opacity 0.3s var(--ease); }
+.lang a:hover, .lang a:focus-visible { opacity: 1; }
+.lang a[aria-current='true'] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.lang span { opacity: 0.35; }
+
 @media (max-width: 860px) {
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: block; }

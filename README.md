@@ -21,6 +21,13 @@ Site portfolio en 3D avec motion design : **Three.js** (particules + shaders GLS
 ## Personnaliser
 
 Tout le contenu est dans **`src/data/profile.ts`** : nom, rôle, e-mail, liens, textes, stack, projets, parcours.
+
+## Langues (français / anglais)
+
+- Le site existe en **français sur `/`** et en **anglais sur `/en/`**, les deux pré-rendus au build.
+- Les textes traduits s'écrivent `{ fr: '…', en: '…' }` dans `src/data/profile.ts` ; les textes de l'interface sont dans **`src/i18n.ts`** (`index.html` est un gabarit avec des `{{t:clé}}`).
+- Choix de la langue : le bouton **FR / EN** est mémorisé ; sinon, sur `/`, la langue préférée du navigateur (français ou anglais), puis la région (fuseau horaire d'un pays francophone → français), sinon anglais. Les robots des moteurs de recherche ne sont pas redirigés.
+- Pour une image de partage en anglais, ajouter `public/og-image-en.png` (1200 × 630) : elle est utilisée automatiquement.
 Les projets et expériences fournis sont des **exemples à remplacer**.
 
 ## Lancer en local
@@ -51,7 +58,8 @@ Généré automatiquement au build par le plugin `portfolio-seo` (`vite.config.t
 - **Contenu pré-rendu** dans le HTML (lisible sans JavaScript par Google, Bing et les robots des IA).
 - **Données structurées JSON-LD** `Person` + `ProfilePage` + `WebSite` (nom, variantes du nom, métier, compétences, liens GitHub / LinkedIn / X).
 - Balises `title`, `description`, `canonical`, Open Graph et Twitter Card avec l'image `public/og-image.png`.
-- `robots.txt` (robots des moteurs et des IA autorisés), `sitemap.xml` et **`llms.txt`** (résumé pour les IA).
+- `robots.txt` (robots des moteurs et des IA autorisés), `sitemap.xml` (avec les versions fr / en) et **`llms.txt`** (résumé pour les IA, aussi en anglais dans `/en/llms.txt`).
+- Liens `hreflang` fr / en / x-default, `canonical` et `og:locale` propres à chaque langue.
 
 L'URL du site se règle dans `src/data/profile.ts` → `siteUrl`.
 Pour vérifier le site dans Google Search Console / Bing Webmaster Tools, ajouter sur Vercel les variables

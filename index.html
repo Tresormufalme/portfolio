@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{lang}}">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -9,14 +9,14 @@
     <meta property="og:title" content="Trésor Mufalme Shamwami — Full-Stack Java / Spring Boot" />
     <meta property="og:description" content="Java · Spring Boot · PostgreSQL · Angular. Des applications robustes, du schéma SQL jusqu’au pixel." />
     <title>Trésor Mufalme Shamwami — Full-Stack Java / Spring Boot</title>
-    <meta name="claude:search" content="Portfolio de développeur full-stack Java, Spring Boot, PostgreSQL et Angular, sur fond sombre avec des particules 3D lumineuses qui se reconstruisent en planète, nœud, base de données, hélice et galaxie au fil du scroll. On y fait défiler une présentation, une stack technique en sphère 3D, une galerie de projets horizontale, un parcours et un contact. Site vitrine animé façon studio de motion design." />
+    <meta name="claude:search" content="{{t:meta.search}}" />
   </head>
   <body class="is-loading">
     <!-- Preloader -->
     <div class="loader" aria-hidden="true">
       <div class="loader__inner">
         <div class="loader__top">
-          <span class="mono">Initialisation du système</span>
+          <span class="mono">{{t:loader.init}}</span>
           <span class="mono loader__boot">boot --profile=prod</span>
         </div>
         <div class="loader__count"><span data-count>0</span><sup>%</sup></div>
@@ -40,29 +40,32 @@
     <div class="progress" aria-hidden="true"><span></span></div>
 
     <header class="nav">
-      <a href="#top" class="nav__logo" data-magnetic data-cursor="Accueil"><span data-initials></span><i></i></a>
+      <a href="#top" class="nav__logo" data-magnetic data-cursor="{{t:cursor.home}}"><span data-initials></span><i></i></a>
       <nav class="nav__links">
-        <a href="#about" data-link>À propos</a>
-        <a href="#stack" data-link>Stack</a>
-        <a href="#projects" data-link>Projets</a>
-        <a href="#experience" data-link>Parcours</a>
+        <a href="#about" data-link>{{t:nav.about}}</a>
+        <a href="#stack" data-link>{{t:nav.stack}}</a>
+        <a href="#projects" data-link>{{t:nav.projects}}</a>
+        <a href="#experience" data-link>{{t:nav.experience}}</a>
       </nav>
-      <a href="#contact" class="nav__cta" data-magnetic><span class="pulse"></span><span data-available-text>Disponible</span></a>
-      <button class="nav__burger" aria-label="Menu"><span></span><span></span></button>
+      <div class="nav__right">
+        <nav class="lang" aria-label="{{t:lang.label}}">{{lang-switch}}</nav>
+        <a href="#contact" class="nav__cta" data-magnetic><span class="pulse"></span><span data-available-text>{{t:available}}</span></a>
+        <button class="nav__burger" aria-label="{{t:nav.menu}}"><span></span><span></span></button>
+      </div>
     </header>
 
     <div class="menu" aria-hidden="true">
-      <a href="#about" data-link>À propos</a>
-      <a href="#stack" data-link>Stack</a>
-      <a href="#projects" data-link>Projets</a>
-      <a href="#experience" data-link>Parcours</a>
-      <a href="#contact" data-link>Contact</a>
+      <a href="#about" data-link>{{t:nav.about}}</a>
+      <a href="#stack" data-link>{{t:nav.stack}}</a>
+      <a href="#projects" data-link>{{t:nav.projects}}</a>
+      <a href="#experience" data-link>{{t:nav.experience}}</a>
+      <a href="#contact" data-link>{{t:nav.contact}}</a>
     </div>
 
     <div class="shape-hud mono" aria-hidden="true">
       <span class="shape-hud__idx">01</span>
       <span class="shape-hud__line"></span>
-      <span class="shape-hud__name">Système</span>
+      <span class="shape-hud__name">{{t:hud.hero}}</span>
     </div>
 
     <main id="top">
@@ -71,21 +74,21 @@
         <div class="hero__eyebrow mono reveal-up">
           <img class="hero__avatar" src="/img/tresor-mufalme-portrait.webp" alt="" width="28" height="28" /><span data-hero-name></span><span class="sep">/</span><span data-role></span>
         </div>
-        <h1 class="hero__title"><span class="sr-only">Trésor Mufalme Shamwami, développeur Full-Stack Java — </span>
-          <span class="line"><span class="word">Je construis</span></span>
-          <span class="line"><span class="word outline">des systèmes</span></span>
-          <span class="line"><span class="word">qui <em>tiennent.</em></span></span>
+        <h1 class="hero__title"><span class="sr-only">{{t:hero.sr}}</span>
+          <span class="line"><span class="word">{{t:hero.line1}}</span></span>
+          <span class="line"><span class="word outline">{{t:hero.line2}}</span></span>
+          <span class="line"><span class="word">{{t:hero.line3}}</span></span>
         </h1>
         <div class="hero__bottom">
           <p class="hero__tagline reveal-up" data-tagline></p>
           <div class="hero__actions reveal-up">
-            <a href="#projects" class="btn btn--primary" data-magnetic data-link><span>Voir mes projets</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#contact" class="btn btn--ghost" data-magnetic data-link><span>Me contacter</span></a>
+            <a href="#projects" class="btn btn--primary" data-magnetic data-link><span>{{t:hero.projects}}</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#contact" class="btn btn--ghost" data-magnetic data-link><span>{{t:hero.contact}}</span></a>
           </div>
         </div>
         <div class="hero__meta mono">
           <div class="reveal-up"><small>Stack</small><span>Java · Spring Boot · PostgreSQL · Angular</span></div>
-          <div class="reveal-up"><small>Localisation</small><span data-location></span></div>
+          <div class="reveal-up"><small>{{t:hero.location}}</small><span data-location></span></div>
           <div class="reveal-up"><small data-clock-label></small><span data-clock>--:--:--</span></div>
         </div>
         <div class="hero__scroll mono"><span>Scroll</span><i></i></div>
@@ -102,7 +105,7 @@
       <section class="section about" id="about" data-section="about">
         <div class="section__head">
           <span class="section__idx mono">01</span>
-          <h2 class="section__title" data-split>À propos</h2>
+          <h2 class="section__title" data-split>{{t:about.title}}</h2>
         </div>
         <div class="about__grid">
           <div class="about__text">
@@ -120,17 +123,17 @@
           </div>
           <figure class="photo-stack" data-tilt data-cursor="Hello">
             <div class="photo photo--back">
-              <img src="/img/tresor-mufalme-conference.webp" alt="Trésor Mufalme Shamwami en costume lors d’une présentation tech" width="560" height="840" loading="lazy" decoding="async" />
+              <img src="/img/tresor-mufalme-conference.webp" alt="{{t:about.photoBack}}" width="560" height="840" loading="lazy" decoding="async" />
             </div>
             <div class="photo photo--front">
-              <img src="/img/tresor-mufalme-portrait.webp" alt="Portrait de Trésor Mufalme Shamwami, développeur Full-Stack Java / Spring Boot" width="720" height="900" loading="lazy" decoding="async" />
+              <img src="/img/tresor-mufalme-portrait.webp" alt="{{t:about.photoFront}}" width="720" height="900" loading="lazy" decoding="async" />
             </div>
             <svg class="photo-badge" viewBox="0 0 120 120" aria-hidden="true">
               <defs><path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
               <text><textPath href="#badge-circle">JAVA · SPRING BOOT · ANGULAR · POSTGRESQL · </textPath></text>
               <circle cx="60" cy="60" r="6" />
             </svg>
-            <figcaption class="mono"><span class="pulse"></span>Trésor Mufalme Shamwami — Bukavu, RD Congo</figcaption>
+            <figcaption class="mono"><span class="pulse"></span>{{t:about.caption}}</figcaption>
           </figure>
         </div>
       </section>
@@ -139,7 +142,7 @@
       <section class="section stack" id="stack" data-section="stack">
         <div class="section__head">
           <span class="section__idx mono">02</span>
-          <h2 class="section__title" data-split>Stack technique</h2>
+          <h2 class="section__title" data-split>{{t:stack.title}}</h2>
         </div>
 
         <div class="orbit-wrap">
@@ -151,7 +154,7 @@
         </div>
 
         <div class="arch">
-          <p class="arch__label mono">Architecture type — requête de bout en bout</p>
+          <p class="arch__label mono">{{t:stack.arch}}</p>
           <div class="arch__flow">
             <div class="arch__node" style="--c:#dd0031"><small class="mono">Client</small><strong>Angular</strong><span class="mono">Signals · Tailwind</span></div>
             <div class="arch__link"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><line x1="0" y1="10" x2="200" y2="10"/></svg><span class="mono">HTTPS · JWT</span><i class="packet"></i></div>
@@ -169,7 +172,7 @@
         <div class="projects__pin">
           <div class="section__head projects__head">
             <span class="section__idx mono">03</span>
-            <h2 class="section__title" data-split>Projets sélectionnés</h2>
+            <h2 class="section__title" data-split>{{t:projects.title}}</h2>
           </div>
           <div class="projects__track" data-projects></div>
           <div class="projects__progress"><span></span></div>
@@ -180,7 +183,7 @@
       <section class="section experience" id="experience" data-section="experience">
         <div class="section__head">
           <span class="section__idx mono">04</span>
-          <h2 class="section__title" data-split>Parcours</h2>
+          <h2 class="section__title" data-split>{{t:experience.title}}</h2>
         </div>
         <div class="timeline">
           <div class="timeline__line"><span></span></div>
@@ -192,10 +195,10 @@
       <section class="contact" id="contact" data-section="contact">
         <p class="contact__eyebrow mono reveal-up">05 — Contact</p>
         <h2 class="contact__title">
-          <span class="line"><span class="word">Un projet ?</span></span>
-          <span class="line"><span class="word outline">Construisons‑le.</span></span>
+          <span class="line"><span class="word">{{t:contact.line1}}</span></span>
+          <span class="line"><span class="word outline">{{t:contact.line2}}</span></span>
         </h2>
-        <a class="contact__mail" data-mail data-magnetic data-cursor="Écrire"></a>
+        <a class="contact__mail" data-mail data-magnetic data-cursor="{{t:cursor.write}}"></a>
         <div class="contact__links">
           <a data-github target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
           <a data-linkedin target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
@@ -203,8 +206,8 @@
         </div>
         <footer class="footer mono">
           <span>© <span data-year></span> <span data-fullname></span></span>
-          <span>Conçu &amp; développé avec Three.js + GSAP</span>
-          <a href="#top" data-link>Retour en haut ↑</a>
+          <span>{{t:footer.made}}</span>
+          <a href="#top" data-link>{{t:footer.top}}</a>
         </footer>
       </section>
     </main>
